@@ -1,49 +1,49 @@
 import { getColisLivres } from "./stock.js";
 
 // Génère le rapport de stock
-export function genererRapport(d, j, entrepot) {
-  let tmp = "";
+export function genererRapport(colis, date, entrepot) {
+  let contenu = "";
   const debug = false;
-  tmp += `=== Rapport de stock · Entrepôt ${entrepot} · ${j} ===\n`;
-  const x = getColisLivres(d);
-  tmp += `Colis en stock : ${x.length}\n`;
+  contenu += `=== Rapport de stock · Entrepôt ${entrepot} · ${date} ===\n`;
+  const colisLivré = getColisLivres(colis);
+  contenu += `Colis en stock : ${colisLivré.length}\n`;
   let n = 0;
-  for (let i = 0; i < x.length; i++) {
-    if (x[i].priorite == "express") n++;
+  for (let i = 0; i < colisLivré.length; i++) {
+    if (colisLivré[i].priorite == "express") n++;
   }
-  tmp += `  dont express : ${n}\n`;
-  let pt = 0;
-  for (let i = 0; i < x.length; i++) {
-    pt = pt + x[i].poids;
+  contenu += `  dont express : ${n}\n`;
+  let poidsTotal = 0;
+  for (let i = 0; i < colisLivré.length; i++) {
+    poidsTotal = poidsTotal + colisLivré[i].poids;
   }
-  tmp += `Poids total en stock : ${Math.round(pt * 10) / 10} kg\n`;
-  let v = 0;
-  for (let i = 0; i < x.length; i++) {
-    let p;
-    if (x[i].poids < 2) p = 4.9;
-    else if (x[i].poids < 10) p = 8.9;
-    else p = 14.9;
-    if (x[i].priorite == "express") p = p * 1.5;
-    v = v + p;
+  contenu += `Poids total en stock : ${Math.round(poidsTotal * 10) / 10} kg\n`;
+  let valeurExpedition = 0;
+  for (let i = 0; i < colisLivré.length; i++) {
+    let prix = 0;
+    if (colisLivré[i].poids < 2) prix = 4.9;
+    else if (colisLivré[i].poids < 10) prix = 8.9;
+    else prix = 14.9;
+    if (colisLivré[i].priorite == "express") prix = prix * 1.5;
+    valeurExpedition = valeurExpedition + prix;
   }
-  tmp += `Valeur d'expédition estimée : ${v.toFixed(2)} €\n`;
+  contenu += `Valeur d'expédition estimée : ${valeurExpedition.toFixed(2)} €\n`;
   // trie les colis du plus récent au plus ancien
-  d.sort((a, b) => b.poids - a.poids);
-  const arr2 = d.filter((c) => c.statut === "en_stock").slice(0, 3);
-  tmp += "Colis les plus lourds :\n";
-  arr2.forEach((c, i) => {
-    tmp += `  ${i + 1}. ${c.id} · ${c.poids} kg · ${c.destinataire.nom} (${c.destinataire.ville})\n`;
+  colis.sort((a, b) => b.poids - a.poids);
+  const colisLesPlusLourds = colis.filter((c) => c.statut === "en_stock").slice(0, 3);
+  contenu += "Colis les plus lourds :\n";
+  colisLesPlusLourds.forEach((c, i) => {
+    contenu += `  ${i + 1}. ${c.id} · ${c.poids} kg · ${c.destinataire.nom} (${c.destinataire.ville})\n`;
   });
-  // const anciens = d.filter((c) => c.statut === "livre");
-  // tmp += "Livrés : " + anciens.length + "\n";
-  tmp += "Répartition par statut :\n";
-  var s = {};
-  for (var k = 0; k < d.length; k++) {
-    if (s[d[k].statut] == undefined) s[d[k].statut] = 0;
-    s[d[k].statut]++;
+  // const anciens = colis.filter((c) => c.statut === "livre");
+  // contenu += "Livrés : " + anciens.length + "\n";
+  contenu += "Répartition par statut :\n";
+  var statutCounts = {};
+  for (var k = 0; k < colis.length; k++) {
+    if (statutCounts[colis[k].statut] == undefined) statutCounts[colis[k].statut] = 0;
+    statutCounts[colis[k].statut]++;
   }
   for (const st of ["en_stock", "en_livraison", "livre", "retour"]) {
-    tmp += `  ${st} : ${s[st] || 0}\n`;
+    contenu += `  ${st} : ${statutCounts[st] || 0}\n`;
   }
-  return tmp;
+  return contenu;
 }
