@@ -1,0 +1,14 @@
+# C-1 
+- elle donne le nombre de chaque type de colis 
+- elle donne le poids total de tous les colis livré en stock 
+- elle determine egalement la valeur/ le prix d'expedition de chaque colis en fonction de son poids 
+- elle ressort les 3 colis les plus lourds et les affiche avec le nom de leur destinataire et leur ville
+- elle repartit les colis du plus recent au plus ancien
+
+TypeColis(coli) va permettre de determiner si un colis est de type "express" ou "dontexpress" ,
+determinerNombreColis(colis :list) va permettre de determiner le ,ombre de colis en fonction de chaque type,
+valeurExpedition(colis: list)  en utilisant la fonction "calculerPrix de src/tarifs.js" on va retourner du prix moyen,
+triPoids(colis: list ) trie les colis en ressortant les 3 plus lourds,
+repartitParStatut(colis: list) va sortir le nombre de colis par type de statut
+
+
