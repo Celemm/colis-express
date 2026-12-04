@@ -11,4 +11,7 @@ valeurExpedition(colis: list)  en utilisant la fonction "calculerPrix de src/tar
 triPoids(colis: list ) trie les colis en ressortant les 3 plus lourds,
 repartitParStatut(colis: list) va sortir le nombre de colis par type de statut
 
+# C-2
+
+- la fonction va me renvoyer 8 , en fait la fonction n'est pas complete il manque un return du coup la fonction renvoie un undefined
 
